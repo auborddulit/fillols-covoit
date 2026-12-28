@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette : quand partir, pour une annonce Cherche</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #005845;
+    --green-light: #D4F1E6;
+    --green-mid: #005845;
+    --green-text: #005845;
+    --amber: #842E00;
+    --amber-light: #FFE2D0;
+    --amber-mid: #842E00;
+    --amber-text: #842E00;
+    --bg: #F3F3F1;
+    --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.10);
+    --text: #17191B;
+    --muted: #474E54;
+    --danger: #A92419;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --fs-body: 1rem;
+    --fs-sm: 0.875rem;
+    --fs-xs: max(12px, 0.8125rem);
+    --fs-min: max(12px, 0.75rem);
+    --bubble-me: #17191B;
+    --bubble-me-text: #F3F3F1;
+    --bubble-other: #FFFFFF;
+    --bubble-other-text: #17191B;
+    --chat-bg: #EAEBEC;
+    --bord-champ: #80878E;
+    --principal: #17191B;
+    --sur-principal: #FFFFFF;
+    --sur-danger: #FFFFFF;
+    --focus: #17191B;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --green: #7FE0C1;
+      --green-light: #0D3329;
+      --green-mid: #7FE0C1;
+      --green-text: #7FE0C1;
+      --amber: #FFB48A;
+      --amber-light: #40210F;
+      --amber-mid: #FFB48A;
+      --amber-text: #FFB48A;
+      --bg: #0F1012;
+      --surface: #1A1C1F;
+      --border: rgba(255,255,255,0.12);
+      --text: #F3F4F5;
+      --muted: #A9AFB5;
+      --danger: #FF8F80;
+      --bubble-me: #F3F4F5;
+      --bubble-me-text: #17191B;
+      --bubble-other: #23262A;
+      --bubble-other-text: #ECEEF0;
+      --chat-bg: #0B0C0D;
+      --bord-champ: #6F757C;
+      --principal: #F3F4F5;
+      --sur-principal: #17191B;
+      --sur-danger: #17191B;
+      --focus: #F3F4F5;
+      color-scheme: dark;
+    }
+  }
+  html { font-size: 100%; }
+  html.t-petite { font-size: 87.5%; }   /* 14 px */
+  html.t-grande { font-size: 112.5%; }  /* 18 px */
+  html.t-tres   { font-size: 125%; }    /* 20 px */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: var(--fs-body); height: 100dvh; display: flex; flex-direction: column; align-items: center; }
+
+  /* ── SCREENS ── */
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: flex; flex-direction: column; height: 100dvh; }
+
+  /* ── AUTH ── */
+  .auth-wrap { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  .auth-logo { font-family: 'DM Serif Display', serif; font-size: max(12px, 2.125rem); color: var(--text); margin-bottom: 6px; text-align: center; letter-spacing: -0.5px; }
+  .auth-logo span { color: var(--green); }
+  .auth-sub { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 32px; text-align: center; }
+  .auth-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 26px; width: 100%; }
+  .auth-title { font-size: max(12px, 1.0625rem); font-weight: 600; margin-bottom: 20px; }
+  .form-label { font-size: var(--fs-xs); color: var(--muted); margin-bottom: 6px; display: block; font-weight: 700; }
+  .form-row { margin-bottom: 16px; }
+  .form-input { width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: var(--fs-body); transition: border-color 0.15s; -webkit-appearance: none; }
+  .form-input:focus { border-color: var(--green); }
+  .btn-main { width: 100%; padding: 14px; border-radius: var(--radius-sm); border: none; background: var(--text); color: var(--bg); font-family: 'DM Sans', sans-serif; font-size: var(--fs-body); font-weight: 600; cursor: pointer; transition: opacity 0.15s; margin-top: 6px; }
+  .btn-main:hover { opacity: 0.82; }
+  .btn-main.green { background: var(--green); color: #fff; }
+  .btn-main:disabled { opacity: 0.4; cursor: not-allowed; }
+  .error-msg { font-size: var(--fs-sm); color: var(--danger); margin-top: 8px; text-align: center; min-height: 20px; }
+  .auth-switch { font-size: var(--fs-sm); color: var(--muted); text-align: center; margin-top: 16px; }
+  .auth-switch a { color: var(--green); cursor: pointer; font-weight: 600; }
+  .auth-sep { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+  .auth-sep-line { flex: 1; height: 1px; background: var(--border); }
+  .auth-sep-txt { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+  .pending-wrap { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+  .pending-icon { font-size: max(12px, 2.75rem); margin-bottom: 18px; }
+  .pending-title { font-size: max(12px, 1.25rem); font-weight: 600; margin-bottom: 10px; }
+  .pending-text { font-size: var(--fs-body); color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
+  .btn-sm { font-size: var(--fs-sm); color: var(--muted); background: none; border: 1.5px solid var(--border); border-radius: 20px; padding: 8px 20px; cursor: pointer; font-weight: 500; }
+
+  /* ── APP LAYOUT ── */
+  .app-header { padding: 14px 16px 0; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .logo { font-family: 'DM Serif Display', serif; font-size: max(12px, 1.3125rem); color: var(--text); letter-spacing: -0.3px; }
+  .logo span { color: var(--green); }
+  .user-chip { font-size: var(--fs-sm); color: var(--muted); background: var(--bg); border: 1.5px solid var(--border); border-radius: 20px; padding: 4px 12px; font-weight: 500; }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: 2px; }
+  .tab { flex: 1; padding: 9px 4px; font-family: 'DM Sans', sans-serif; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); background: none; border: none; border-bottom: 2.5px solid transparent; cursor: pointer; transition: all .15s; text-align: center; letter-spacing: .01em; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .tab.active { color: var(--green); border-bottom-color: var(--green); }
+  .notif-badge { display: none; background: var(--danger); color: #fff; font-size: max(12px, 0.75rem); font-weight: 700; min-width: 15px; height: 15px; border-radius: 8px; align-items: center; justify-content: center; padding: 0 4px; margin-left: 5px; vertical-align: middle; animation: badge-pop .3s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes badge-pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+  /* ── APP BODY (scrollable sections) ── */
+  .app-body { flex: 1; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+
+  /* ── ANNONCES SECTION ── */
+  .section { display: none; flex: 1; overflow-y: auto; padding: 14px 16px 0; }
+  .section.active { display: block; }
+  .filters { display: flex; gap: 6px; margin-bottom: 14px; }
+  .filter-btn { padding: 7px 15px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--surface); font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); color: var(--muted); cursor: pointer; font-weight: 500; }
+  .fa { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
+  .fg { background: var(--green-light); color: var(--green-text); border-color: var(--green-mid); font-weight: 700; }
+  .fb { background: var(--amber-light); color: var(--amber-text); border-color: var(--amber-mid); font-weight: 700; }
+  .new-annonces-banner { display: none; margin: 0 0 10px; background: var(--green-light); color: var(--green-text); border: 1.5px solid var(--green-mid); border-radius: var(--radius-sm); padding: 10px 16px; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; text-align: center; }
+  .new-annonces-banner.visible { display: block; }
+
+  /* ── CARDS ── */
+  .card { background: var(--surface); border-radius: var(--radius); padding: 16px; margin-bottom: 10px; border: 2px solid var(--border); animation: si .2s ease; }
+  @keyframes si { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .card.propose { border-color: var(--green-mid); }
+  .card.cherche { border-color: var(--amber-mid); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .card-route { font-size: max(12px, 1.0625rem); font-weight: 600; letter-spacing: -0.2px; }
+  .card-datetime { font-size: var(--fs-sm); color: var(--muted); margin-top: 3px; font-weight: 500; }
+  .card-author { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 12px; }
+  .pill { font-size: max(12px, 0.75rem); padding: 4px 10px; border-radius: 20px; font-weight: 700; white-space: nowrap; }
+  .pg { background: var(--green-light); color: var(--green-text); }
+  .pb { background: var(--amber-light); color: var(--amber-text); }
+  .recur-badge { font-size: max(12px, 0.75rem); background: var(--green-light); color: var(--green-text); padding: 3px 8px; border-radius: 20px; font-weight: 600; margin-left: 5px; }
+  .empty { text-align: center; padding: 44px 20px; color: var(--muted); font-size: var(--fs-body); line-height: 1.7; }
+  .loading { text-align: center; padding: 32px; color: var(--muted); font-size: var(--fs-sm); }
+
+  /* ── PUBLIER FORM ── */
+  .mode-toggle { display: flex; gap: 8px; margin-bottom: 14px; }
+  .mode-btn { flex: 1; padding: 11px; border-radius: var(--radius-sm); border: 2px solid var(--border); background: var(--surface); font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); cursor: pointer; }
+  .mg { background: var(--green-light); color: var(--green-text); border-color: var(--green-mid); }
+  .mb { background: var(--amber-light); color: var(--amber-text); border-color: var(--amber-mid); }
+  .form-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 16px; }
+  .form-hint { font-size: var(--fs-sm); color: var(--muted); text-align: center; margin-top: 12px; }
+  .od-block { margin-bottom: 14px; }
+  .od-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .od-label { font-size: var(--fs-xs); color: var(--muted); font-weight: 700; width: 60px; flex-shrink: 0; padding-top: 14px; }
+  .od-inputs { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .od-free { display: none; }
+  .btn-swap { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); width: 38px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-top: 4px; color: var(--text); }
+  .heure-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .recurrence-row { margin-bottom: 14px; }
+  .recurrence-toggle { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; cursor: pointer; user-select: none; }
+  .toggle-switch { width: 38px; height: 22px; background: var(--border); border-radius: 11px; position: relative; transition: background .2s; flex-shrink: 0; }
+  .toggle-switch.on { background: var(--green); }
+  .toggle-switch::after { content: ''; position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: left .2s; }
+  .toggle-switch.on::after { left: 19px; }
+  .toggle-label { font-size: var(--fs-body); font-weight: 500; }
+  .days-grid { display: flex; gap: 6px; flex-wrap: wrap; }
+  .day-btn { padding: 6px 12px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--bg); font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); color: var(--muted); cursor: pointer; font-weight: 500; }
+  .day-btn.sel { background: var(--green-light); color: var(--green-text); border-color: var(--green-mid); font-weight: 700; }
+
+  /* ── PROFIL ── */
+  .profil-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 16px; }
+  .profil-tel-val { font-size: var(--fs-body); font-weight: 500; padding: 12px 14px; background: var(--bg); border-radius: var(--radius-sm); border: 1.5px solid var(--border); color: var(--muted); }
+
+  /* ── CHAT SECTION ── */
+  .chat-section { display: none; flex: 1; flex-direction: column; overflow: hidden; position: relative; }
+  .chat-section.active { display: flex; }
+
+  .chat-body { flex: 1; overflow-y: auto; background: var(--chat-bg); padding: 12px 12px 8px; display: flex; flex-direction: column; gap: 3px; }
+  .chat-body::-webkit-scrollbar { width: 4px; }
+  .chat-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .date-sep { text-align: center; margin: 10px 0 6px; }
+  .date-sep span { font-size: var(--fs-xs); color: var(--muted); background: rgba(0,0,0,0.1); padding: 3px 10px; border-radius: 10px; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .date-sep span { background: rgba(255,255,255,0.08); } }
+
+  .msg-row { display: flex; flex-direction: column; max-width: 82%; gap: 2px; animation: msg-in .18s ease; }
+  @keyframes msg-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+  .msg-row.me { align-self: flex-end; align-items: flex-end; }
+  .msg-row.other { align-self: flex-start; align-items: flex-start; }
+  .msg-author { font-size: var(--fs-xs); color: var(--green); font-weight: 700; padding: 0 10px; margin-bottom: 1px; }
+  .msg-row.me .msg-author { color: var(--muted); }
+  .bubble { padding: 9px 13px; border-radius: 18px; line-height: 1.5; font-size: var(--fs-body); word-break: break-word; overflow: hidden; }
+  .bubble.bubble-no-text { padding: 0; }
+  .msg-row.me .bubble { background: var(--bubble-me); color: var(--bubble-me-text); border-bottom-right-radius: 5px; }
+  .msg-row.other .bubble { background: var(--bubble-other); color: var(--bubble-other-text); border-bottom-left-radius: 5px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .msg-time { font-size: max(12px, 0.75rem); color: var(--muted); padding: 0 6px; }
+
+  /* annonce inside bubble */
+  .bubble-annonce { margin-top: 8px; margin-left: -13px; margin-right: -13px; margin-bottom: -9px; border-radius: 18px; overflow: hidden; font-size: var(--fs-sm); }
+  .msg-row.me .bubble-annonce { background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.12); border-bottom-right-radius: 5px; }
+  .msg-row.other .bubble-annonce { background: var(--bg); border: 1.5px solid var(--border); border-bottom-left-radius: 5px; }
+  .bubble-annonce.propose .ba-header { background: var(--green-light); }
+  .bubble-annonce.cherche .ba-header { background: var(--amber-light); }
+  .msg-row.me .bubble-annonce.propose .ba-header { background: rgba(0,0,0,0.2); }
+  .msg-row.me .bubble-annonce.cherche .ba-header { background: rgba(0,0,0,0.2); }
+  .ba-header { display: flex; align-items: center; gap: 7px; padding: 8px 10px 5px; }
+  .ba-pill { font-size: max(12px, 0.75rem); font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .ba-pill.propose { background: var(--green-light); color: var(--green-text); }
+  .msg-row.me .ba-pill.propose { background: rgba(255,255,255,0.2); color: rgba(255,255,255,0.9); }
+  .ba-pill.cherche { background: var(--amber-light); color: var(--amber-text); }
+  .msg-row.me .ba-pill.cherche { background: rgba(255,255,255,0.2); color: rgba(255,255,255,0.9); }
+  .ba-route { font-weight: 700; font-size: max(12px, 0.8125rem); }
+  .ba-details { padding: 0 10px 4px; font-size: var(--fs-xs); color: var(--muted); line-height: 1.5; }
+  .ba-tap-hint { padding: 4px 10px 8px; font-size: max(12px, 0.75rem); color: var(--muted); opacity: .55; border-top: 1px solid rgba(0,0,0,0.06); }
+  .bubble-annonce:hover .ba-tap-hint { opacity: 1; }
+  .bubble-no-text .bubble-annonce { margin: 0; border-radius: 18px; }
+  /* Trajet qui n'existe plus (supprimé, passé ou dans la corbeille) : bulle neutre */
+  .msg-row.me .bubble.bubble-retire, .msg-row.other .bubble.bubble-retire { background: transparent; color: var(--muted); border: 1.5px dashed var(--bord-champ); box-shadow: none; font-size: var(--fs-sm); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .msg-row.me .bubble-no-text .bubble-annonce { border-bottom-right-radius: 5px; }
+  .msg-row.other .bubble-no-text .bubble-annonce { border-bottom-left-radius: 5px; }
+  .msg-row.me .ba-tap-hint { color: rgba(255,255,255,0.55); border-top-color: rgba(255,255,255,0.1); }
+  .msg-row.me .ba-details { color: rgba(255,255,255,0.7); }
+
+  /* scroll to bottom */
+  .scroll-btn { position: absolute; bottom: 8px; right: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--border); color: var(--text); font-size: max(12px, 1rem); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: all .2s; opacity: 0; pointer-events: none; z-index: 5; }
+  .scroll-btn.visible { opacity: 1; pointer-events: all; }
+
+  /* ── CHAT INPUT ── */
+  .chat-input-wrap { background: var(--surface); border-top: 1px solid var(--border); padding: 8px 12px; padding-bottom: max(8px, env(safe-area-inset-bottom)); flex-shrink: 0; }
+  .input-wrap-inner { position: relative; }
+  .input-row { display: flex; gap: 8px; align-items: flex-end; }
+  .input-main { flex: 1; padding: 11px 14px; border-radius: 22px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: var(--fs-body); resize: none; min-height: 44px; max-height: 120px; overflow-y: auto; line-height: 1.45; transition: border-color .15s; }
+  .input-main:focus { border-color: var(--green); }
+  .input-main::placeholder { color: var(--muted); }
+
+  /* Joindre un trajet : rangée fine Je propose / Je cherche */
+  .rapide { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+  .rapide-lbl { font-size: max(12px, 0.75rem); color: var(--muted); margin-right: 2px; }
+  .rapide button { padding: 3px 11px; border-radius: 14px; font-family: 'DM Sans', sans-serif; font-size: max(12px, 0.75rem); font-weight: 600; cursor: pointer; border: 1px solid; line-height: 1.5; }
+  .r-propose { background: var(--green-light); color: var(--green-text); border-color: var(--green-mid); }
+  .r-cherche { background: var(--amber-light); color: var(--amber-text); border-color: var(--amber-mid); }
+
+  /* Suggestion quand un message ressemble à un trajet */
+  .sugg { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 8px 8px 8px 12px; border-radius: 14px; border: 1.5px solid; }
+  .sugg.propose { background: var(--green-light); border-color: var(--green-mid); color: var(--green-text); }
+  .sugg.cherche { background: var(--amber-light); border-color: var(--amber-mid); color: var(--amber-text); }
+  #sugg-ico { display: flex; flex-shrink: 0; }
+  #sugg-ico svg { width: 20px; height: 20px; }
+  .sugg-txt { flex: 1; min-width: 0; line-height: 1.3; }
+  .sugg-txt b { display: block; font-size: max(12px, 0.8125rem); }
+  .sugg-txt span { font-size: max(12px, 0.75rem); }
+  .sugg-ok { padding: 7px 12px; border-radius: 16px; border: none; font-family: 'DM Sans', sans-serif; font-size: max(12px, 0.8125rem); font-weight: 700; cursor: pointer; color: #fff; }
+  .sugg.propose .sugg-ok { background: var(--green); }
+  .sugg.cherche .sugg-ok { background: var(--amber); }
+  .sugg-x { width: 28px; height: 28px; border-radius: 50%; border: none; background: transparent; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: .7; }
+
+  /* « Transformer en annonce » sous ses propres messages */
+  .transfo { display: inline-flex; align-items: center; gap: 5px; margin: 2px 4px 0; padding: 4px 6px; font-family: 'DM Sans', sans-serif; font-size: max(12px, 0.75rem); font-weight: 600; color: var(--green); background: none; border: none; cursor: pointer; border-radius: 8px; }
+  .transfo:hover { background: rgba(0,0,0,.05); }
+
+  .btn-send { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--green); color: #fff; font-size: max(12px, 1.25rem); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: all .15s; }
+  .btn-send:hover { background: var(--green-mid); transform: scale(1.05); }
+  .btn-send:active { transform: scale(.96); }
+
+  /* trajet inline form */
+  .trajet-form { display: none; background: var(--bg); border-radius: var(--radius-sm); border: 1.5px solid var(--border); margin-top: 8px; overflow: hidden; animation: form-in .2s cubic-bezier(.32,1,.23,1); }
+  @keyframes form-in { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+  .trajet-form.open { display: block; }
+  .tf-type-row { display: flex; border-bottom: 1px solid var(--border); }
+  .tf-type-btn { flex: 1; padding: 9px 8px; border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); cursor: pointer; transition: all .15s; display: flex; align-items: center; justify-content: center; gap: 5px; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+  .tf-type-btn.active-propose { color: var(--green-text); border-bottom-color: var(--green-mid); background: var(--green-light); }
+  .tf-type-btn.active-cherche { color: var(--amber-text); border-bottom-color: var(--amber-mid); background: var(--amber-light); }
+  .tf-fields { padding: 10px 12px 10px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 4px; align-items: center; }
+  .tf-datetime { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; }
+  .tf-field label { display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .tf-field select, .tf-field input { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); -webkit-appearance: none; transition: border-color .15s; }
+  .tf-field select:focus, .tf-field input:focus { border-color: var(--green); }
+  .trajet-form.is-propose .tf-field select { border-color: var(--green-mid); }
+  .trajet-form.is-cherche .tf-field select { border-color: var(--amber-mid); }
+  .tf-swap { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface); color: var(--muted); font-size: max(12px, 0.875rem); display: flex; align-items: center; justify-content: center; cursor: pointer; align-self: end; margin-bottom: 2px; transition: all .15s; }
+  .tf-swap:hover { background: var(--green-light); color: var(--green-text); border-color: var(--green-mid); }
+  .tf-clear { background: none; border: none; font-family: 'DM Sans', sans-serif; font-size: var(--fs-xs); color: var(--muted); cursor: pointer; text-decoration: underline; padding: 0; }
+  .tf-titre { font-size: var(--fs-sm); font-weight: 700; padding: 9px 12px 0; }
+  .tf-aide { padding: 0 12px 6px; font-size: var(--fs-xs); color: var(--muted); }
+  .tf-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 12px 10px; }
+  .tf-publier { padding: 8px 14px; border-radius: 16px; border: none; background: var(--green); color: #fff; font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
+  .trajet-form .tf-field .devine { border-style: dashed; }
+  .tf-field .tf-libre { margin-top: 6px; }
+  /* Publier pour un proche */
+  .proche-row { margin: 4px 0 14px; }
+  /* Dans la discussion : « Pour un proche » à gauche, « Retirer le trajet » à droite, sur la même ligne */
+  .tf-actions { flex-wrap: wrap; }
+  .tf-actions button.proche-toggle { width: auto; margin-bottom: 0; gap: 8px; }
+  .tf-actions .proche-toggle .toggle-label { font-size: var(--fs-sm); white-space: nowrap; }
+  .tf-actions .tf-clear { margin-left: auto; white-space: nowrap; }
+  .tf-proche-aide { padding: 0 12px 10px; margin-top: -4px; }
+  .proche-aide { font-size: var(--fs-sm); color: var(--muted); line-height: 1.45; margin: 6px 0 0; }
+  .proche-aide[hidden] { display: none; }
+  .pour-proche { font-weight: 600; color: inherit; }
+  .tf-field .tf-libre[hidden] { display: none; }
+  .tf-clear:hover { color: var(--danger); }
+
+  /* ── RÉSUMÉ CHAT ── */
+
+  /* ── ADMIN ── */
+  .admin-screen { display: none; width: 100%; max-width: 480px; flex-direction: column; height: 100dvh; }
+  .admin-screen.active { display: flex; }
+  .admin-header { padding: 18px 16px 0; display: flex; align-items: center; justify-content: space-between; background: var(--surface); border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  .admin-logo { font-family: 'DM Serif Display', serif; font-size: max(12px, 1.3125rem); color: var(--text); }
+  .admin-logo span { color: var(--amber); }
+  .admin-tabs { display: flex; padding: 0 16px; gap: 4px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .admin-tab { flex: 1; padding: 10px; border: none; background: none; font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+  .admin-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+  .admin-main { padding: 14px 16px 0; overflow-y: auto; flex: 1; }
+  .sep { font-size: var(--fs-xs); color: var(--muted); margin: 14px 0 10px; font-weight: 700; }
+  .admin-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 14px 16px; margin-bottom: 10px; }
+  .admin-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .admin-name { font-size: var(--fs-body); font-weight: 600; }
+  .admin-meta { font-size: var(--fs-sm); color: var(--muted); margin-top: 2px; }
+  .admin-btns { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+  .btn-accept { padding: 7px 14px; border-radius: var(--radius-sm); border: none; background: var(--green); color: #fff; font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
+  .btn-reject { padding: 7px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); color: var(--muted); cursor: pointer; font-weight: 500; }
+  .btn-danger { padding: 7px 14px; border-radius: var(--radius-sm); border: none; background: var(--danger); color: #fff; font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
+  .btn-edit { padding: 7px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--green-mid); background: var(--green-light); color: var(--green-text); font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
+  .edit-zone { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: none; }
+  .edit-zone.open { display: block; }
+  .edit-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .edit-lbl { font-size: var(--fs-xs); color: var(--muted); font-weight: 700; width: 60px; flex-shrink: 0; }
+  .edit-input { flex: 1; padding: 8px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); }
+  .edit-input:focus { border-color: var(--green); }
+  .ann-card { background: var(--surface); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 14px 16px; margin-bottom: 10px; }
+  .ann-card.propose { border-color: var(--green-mid); } .ann-card.cherche { border-color: var(--amber-mid); }
+  .ann-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+  .ann-route { font-size: var(--fs-body); font-weight: 600; }
+  .ann-meta { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 10px; }
+
+  /* ── OVERLAYS ── */
+  .msg-overlay { position: fixed; inset: 0; z-index: 200; display: none; }
+  .msg-overlay.open { display: block; }
+  .msg-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+  .msg-menu { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; padding: 16px 16px 24px; border-top: 1px solid var(--border); }
+  /* Ordinateur : le numéro en grand, à composer sur son téléphone */
+  .num-bloc { text-align: center; margin: 4px 0 14px; }
+  .num-bloc[hidden], .lien-appeler[hidden], .msg-options:empty { display: none; }
+  .num-qui { display: block; font-size: var(--fs-sm); color: var(--muted); }
+  .num-grand { display: block; font-size: max(12px, 1.75rem); font-weight: 700; letter-spacing: .04em; color: var(--text); margin: 4px 0; user-select: all; }
+  .num-aide { display: block; font-size: var(--fs-sm); color: var(--muted); line-height: 1.45; }
+  .lien-appeler { display: block; text-align: center; margin-top: 12px; color: var(--green); font-size: var(--fs-sm); font-weight: 600; min-height: 44px; line-height: 44px; }
+  .msg-title { font-size: var(--fs-xs); color: var(--muted); font-weight: 700; text-align: center; margin-bottom: 14px; }
+  .msg-options { display: flex; flex-direction: column; gap: 8px; }
+  .msg-opt { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); text-decoration: none; color: var(--text); font-size: var(--fs-body); font-weight: 500; cursor: pointer; }
+  .msg-opt:hover { opacity: .8; }
+  .msg-opt-icon { font-size: max(12px, 1.375rem); width: 32px; text-align: center; flex-shrink: 0; }
+  .msg-cancel { width: 100%; margin-top: 10px; padding: 13px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: var(--fs-body); font-weight: 600; cursor: pointer; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg); padding: 10px 22px; border-radius: 20px; font-size: var(--fs-sm); font-weight: 600; opacity: 0; transition: all .3s; pointer-events: none; white-space: nowrap; z-index: 300; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .notif-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 14px; margin-top: 12px; }
+  .notif-section-title { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); margin-bottom: 12px; display: flex; align-items: center; gap: 5px; }
+  .notif-tog-row { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .notif-tog-label { font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+  .notif-tog-sub { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+  .notif-toggle { width: 40px; height: 22px; background: var(--border); border-radius: 11px; position: relative; flex-shrink: 0; cursor: pointer; transition: background .2s; }
+  .notif-toggle.on { background: var(--green); }
+  .notif-toggle::after { content: ''; position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: left .2s; }
+  .notif-toggle.on::after { left: 21px; }
+  .notif-sub-label { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); margin: 10px 0 6px; }
+  .notif-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 4px; }
+  .notif-chip { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 600; padding: 8px 10px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer; transition: all .15s; }
+  .notif-chip.on { background: var(--green-light); color: var(--green-text); border-color: var(--green-mid); }
+  .notif-chip svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .notif-pills { display: flex; gap: 6px; margin-bottom: 4px; }
+  .notif-pill { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-sm); font-weight: 600; padding: 5px 11px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer; transition: all .15s; }
+  .notif-pill.propose { background: var(--green-light); color: var(--green-text); border-color: var(--green-mid); }
+  .notif-pill.cherche { background: var(--amber-light); color: var(--amber-text); border-color: var(--amber-mid); }
+  .notif-canaux { display: flex; gap: 14px; margin-bottom: 8px; }
+  .notif-canal { display: flex; align-items: center; gap: 5px; font-size: var(--fs-sm); color: var(--text); cursor: pointer; }
+  .notif-cbox { width: 16px; height: 16px; border-radius: 4px; background: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .notif-cbox svg { width: 10px; height: 10px; }
+  .notif-cbox.off { background: var(--bg); border: 1.5px solid var(--border); }
+  .notif-email-row { display: flex; align-items: center; gap: 8px; background: var(--bg); border-radius: var(--radius-sm); padding: 8px 10px; border: 1.5px solid var(--border); opacity: .4; transition: opacity .2s; }
+  .notif-email-row.active { opacity: 1; }
+  .notif-email-row svg { width: 13px; height: 13px; flex-shrink: 0; color: var(--muted); }
+  .notif-email-row input { border: none; background: none; font-size: var(--fs-sm); color: var(--text); flex: 1; font-family: "DM Sans", sans-serif; }
+  .notif-email-row input::placeholder { color: var(--muted); }
+  .notif-hint { font-size: var(--fs-xs); color: var(--muted); margin-top: 3px; }
+  .card-match-label { font-size: var(--fs-xs); font-weight: 700; color: var(--bande, var(--text)); display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+  .card-match-label svg { width: 11px; height: 11px; }
+  .card.match { box-shadow: 0 0 0 2px var(--bande, var(--text)); }
+  .pin-input { letter-spacing: .4em; font-size: max(12px, 1.125rem); }
+  .auth-hint { font-size: var(--fs-xs); color: var(--muted); margin-top: 5px; }
+  .admin-role { font-size: max(12px, 0.75rem); font-weight: 700; background: var(--amber-light); color: var(--amber-text); padding: 2px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+
+  /* ── Zones à toucher d'au moins 44 px ───────────────── */
+  .tab { min-height: 44px; }
+  .filter-btn, .mode-btn, .btn-main, .btn-sm, .tf-type-btn, .tf-clear, .notif-canal { min-height: 44px; }
+  .btn-send { width: 44px; height: 44px; }
+  .tf-swap { width: 40px; height: 40px; }
+  .day-btn, .notif-chip, .notif-pill { min-height: 40px; }
+  .notif-toggle::before, .toggle-switch::before { content: ''; position: absolute; inset: -11px -4px; }
+
+  /* ── Nouvelle annonce (onglet Annonces) ─────────────── */
+  .btn-nouvelle { width: 100%; min-height: 48px; border-radius: var(--radius-sm); border: none; background: var(--green); color: #fff; font-family: 'DM Sans', sans-serif; font-size: var(--fs-body); font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; }
+  .btn-retour { background: none; border: none; color: var(--green); font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; min-height: 44px; padding: 0; margin-bottom: 4px; }
+
+  /* ── Carte d'annonce allégée ────────────────────────── */
+  .card-bas { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+  .card-bas .card-author { margin-bottom: 0; }
+  .card-contacts { display: flex; gap: 8px; flex-shrink: 0; }
+  .ico { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; }
+  .ico svg { width: 19px; height: 19px; }
+  .mien { font-size: var(--fs-min); font-weight: 700; background: var(--bg); border: 1px solid var(--border); padding: 1px 8px; border-radius: 8px; color: var(--text); }
+  .suppr { background: none; border: none; color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 6px; }
+  .suppr.confirm { color: var(--danger); }
+  .lien { background: none; border: none; color: var(--green); font-family: 'DM Sans', sans-serif; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; min-height: 32px; padding: 0; text-align: left; display: block; }
+
+  /* ── Bouton Répondre et citations ───────────────────── */
+  .bl { display: flex; align-items: center; gap: 2px; max-width: 100%; }
+  .msg-row.me .bl { flex-direction: row-reverse; }
+  .bl .bubble { min-width: 0; }
+  .rep { width: 44px; height: 44px; flex-shrink: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; color: var(--muted); }
+  .rep span { width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.06); display: flex; align-items: center; justify-content: center; }
+  .rep:hover span { background: var(--green-light); color: var(--green-text); }
+  .rep svg { width: 16px; height: 16px; }
+  .quote { display: block; width: 100%; text-align: left; margin: -2px 0 6px; padding: 6px 10px; border-radius: 10px; border: none; border-left: 4px solid var(--muted); cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: var(--fs-xs); line-height: 1.3; color: inherit; }
+  .msg-row.me .quote { background: rgba(255,255,255,.1); }
+  .msg-row.other .quote { background: rgba(0,0,0,.05); }
+  .quote.propose { border-left-color: var(--green-mid); }
+  .quote.cherche { border-left-color: var(--amber-mid); }
+  .quote b { display: block; }
+  .quote span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; opacity: .85; }
+  .reponse { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 4px 0 4px 10px; border-left: 4px solid var(--muted); background: var(--bg); border-radius: 8px; }
+  .reponse.propose { border-left-color: var(--green-mid); }
+  .reponse.cherche { border-left-color: var(--amber-mid); }
+  .reponse-txt { flex: 1; min-width: 0; font-size: var(--fs-xs); line-height: 1.3; }
+  .reponse-txt b { display: block; }
+  .reponse-txt span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+  .reponse-x { width: 44px; height: 44px; flex-shrink: 0; border: none; background: none; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+
+  /* ── Profil : taille du texte, déconnexion ──────────── */
+  .seg-taille { display: flex; background: var(--bg); border-radius: 12px; padding: 3px; margin-top: 8px; }
+  .seg-taille button { flex: 1; min-width: 0; min-height: 56px; border: none; background: none; border-radius: 9px; cursor: pointer; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1; font-family: 'DM Sans', sans-serif; }
+  .seg-taille button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+  .seg-taille .a { font-family: 'DM Serif Display', serif; }
+  .seg-taille small { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .seg-taille button:nth-child(1) .a { font-size: 15px; } .seg-taille button:nth-child(2) .a { font-size: 19px; }
+  .seg-taille button:nth-child(3) .a { font-size: 23px; } .seg-taille button:nth-child(4) .a { font-size: 27px; }
+  .apercu { margin-top: 12px; padding: 10px 13px; border-radius: 18px 18px 18px 5px; background: var(--bubble-other); color: var(--bubble-other-text); font-size: var(--fs-body); line-height: 1.4; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .btn-deconnexion { width: 100%; min-height: 48px; margin-top: 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--surface); color: var(--danger); font-family: 'DM Sans', sans-serif; font-size: var(--fs-body); font-weight: 600; cursor: pointer; }
+
+  /* ═══ v10 · Palette Minéral et modernisation ═════════════════════════════
+     Toutes ces couleurs sont vérifiées par tests/test-contrastes.py :
+     textes au niveau AAA (7:1), composants au niveau AA (3:1), deux thèmes. */
+  /* Boutons pleins : couleur principale (noir en clair, blanc en sombre).
+     Le vert est réservé à « Propose » et aux liens, jamais sous du texte blanc. */
+  .btn-main.green, .btn-send, .btn-send:hover, .tf-publier, .btn-accept, .btn-nouvelle, #btn-admin-access,
+  .sugg.propose .sugg-ok, .sugg.cherche .sugg-ok { background: var(--principal); color: var(--sur-principal); }
+  .notif-badge, .btn-danger { color: var(--sur-danger); }
+  /* Interrupteurs et cases : contour visible à l'état éteint, coche lisible dans les deux thèmes */
+  .toggle-switch, .notif-toggle { background: var(--bord-champ); }
+  .toggle-switch.on, .notif-toggle.on { background: var(--principal); }
+  .toggle-switch::after, .notif-toggle::after { background: var(--surface); }
+  .notif-cbox { background: var(--principal); }
+  .notif-cbox svg path { stroke: var(--sur-principal); }
+  .notif-cbox.off { background: var(--surface); border: 1.5px solid var(--bord-champ); }
+  /* Champs et icônes : bord nettement visible (au moins 3:1) */
+  .form-input, .input-main, .tf-field select, .tf-field input, .edit-input, .notif-email-row,
+  .tf-swap, .ico, .scroll-btn, .day-btn, .notif-chip, .notif-pill, .mode-btn, .filter-btn { border-color: var(--bord-champ); }
+  .form-input, .input-main, .edit-input { background: var(--surface); }
+  .trajet-form.is-propose .tf-field select, .trajet-form.is-cherche .tf-field select { border-color: var(--bord-champ); }
+  /* Cartes d'annonce : surfaces douces et bande de couleur à gauche, au lieu d'un cadre */
+  .card { border: none; padding-left: 18px; box-shadow: inset 4px 0 0 var(--bande, transparent), 0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.05); }
+  .card.propose { --bande: var(--green-text); }
+  .card.cherche { --bande: var(--amber-text); }
+  .card.match { box-shadow: inset 4px 0 0 var(--bande, transparent), 0 0 0 2px var(--bande, var(--text)), 0 4px 14px rgba(0,0,0,.05); }
+  #notif-criteres[hidden] { display: none; }
+  .card.parti { --bande: var(--bord-champ); }
+  .card.parti .card-route { color: var(--muted); }
+  .parti-txt { font-weight: 700; color: var(--muted); margin-left: 8px; }
+  /* Carte de trajet dans une bulle : même bande, plus de textes pâlis par transparence */
+  .bubble-annonce { box-shadow: inset 4px 0 0 var(--bande, transparent); }
+  .bubble-annonce.propose { --bande: var(--green-text); }
+  .bubble-annonce.cherche { --bande: var(--amber-text); }
+  .msg-row.other .bubble-annonce { border: none; background: var(--bg); }
+  .msg-row.me .bubble-annonce { border: none; background: rgba(0,0,0,.18); }
+  .msg-row.me .bubble-annonce.propose .ba-header, .msg-row.me .bubble-annonce.cherche .ba-header { background: transparent; }
+  .msg-row.me .ba-pill.propose { background: var(--green-light); color: var(--green-text); }
+  .msg-row.me .ba-pill.cherche { background: var(--amber-light); color: var(--amber-text); }
+  .msg-row.me .ba-details, .msg-row.me .ba-tap-hint { color: inherit; }
+  .ba-tap-hint, .bubble-annonce:hover .ba-tap-hint { opacity: 1; border-top-color: var(--border); }
+  .msg-row.me .quote { background: rgba(127,127,127,.18); }
+  .quote span { opacity: 1; }
+  /* Une seule couleur d'accent pour les logos */
+  .admin-logo span { color: var(--text); }
+
+  /* ═══ v10 · Accessibilité ═══════════════════════════════════════════════ */
+  /* Texte réservé aux lecteurs d'écran */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* Titres : même apparence qu'avant */
+  h1.logo, h1.auth-logo, h1.admin-logo { font-weight: 400; }
+  h1.pending-title, h2.auth-title, h2.sep, h3.notif-section-title, h2.msg-title { font-family: inherit; }
+  /* Focus clavier : contour épais et contrasté, partout */
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .input-main:focus-visible, .form-input:focus-visible { outline-offset: 1px; }
+  /* Anciens éléments devenus de vrais boutons : même apparence */
+  button.new-annonces-banner { width: 100%; font-family: inherit; }
+  button.recurrence-toggle { background: none; border: none; padding: 0; min-height: 44px; font: inherit; color: inherit; text-align: left; width: 100%; }
+  .toggle-switch { display: inline-block; }
+  button.notif-toggle { border: none; padding: 0; }
+  button.notif-pill, button.notif-chip { font-family: inherit; text-align: left; }
+  button.notif-canal { background: none; border: none; padding: 0; font: inherit; color: inherit; }
+  .bubble-annonce[role="button"] { cursor: pointer; }
+  /* Réglage « réduire les animations » du téléphone */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+  /* Réglage « augmenter le contraste » du téléphone */
+  @media (prefers-contrast: more) {
+    :root { --muted: var(--text); --bord-champ: var(--text); --border: var(--text); }
+  }
+  /* Mode contraste forcé (Windows) : les fonds disparaissent, on garde des contours */
+  @media (forced-colors: active) {
+    .btn-main, .btn-send, .btn-nouvelle, .tf-publier, .btn-accept, .btn-danger, .btn-reject, .btn-edit, .ico, .rep span,
+    .card, .bubble, .bubble-annonce, .pill, .ba-pill, .notif-badge, .filter-btn, .mode-btn, .day-btn, .notif-chip, .notif-pill { border: 1px solid CanvasText; }
+    .card, .bubble-annonce { box-shadow: none; }
+    .toggle-switch, .notif-toggle { border: 1px solid CanvasText; background: Canvas; }
+    .toggle-switch.on, .notif-toggle.on, .notif-cbox { background: Highlight; }
+    .toggle-switch::after, .notif-toggle::after { background: CanvasText; }
+    :focus-visible { outline-color: Highlight; }
+  }
+
+  /* ═══ v11 · Annuler et réseau ═════════════════════════════════════════ */
+  .hors-ligne { background: var(--amber-light); color: var(--amber-text); font-size: var(--fs-sm); font-weight: 600; text-align: center; padding: 8px 12px; }
+  .msg-etat { font-size: var(--fs-min); color: var(--muted); padding: 0 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .msg-etat.echec { color: var(--danger); }
+  .lien-annuler { min-height: 44px; padding: 0 6px; background: none; border: none; color: var(--green); font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .card-supprimee { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); --bande: var(--bord-champ); padding-top: 6px; padding-bottom: 6px; }
+
+  :root[data-theme="dark"] {
+      --green: #7FE0C1;
+      --green-light: #0D3329;
+      --green-mid: #7FE0C1;
+      --green-text: #7FE0C1;
+      --amber: #FFB48A;
+      --amber-light: #40210F;
+      --amber-mid: #FFB48A;
+      --amber-text: #FFB48A;
+      --bg: #0F1012;
+      --surface: #1A1C1F;
+      --border: rgba(255,255,255,0.12);
+      --text: #F3F4F5;
+      --muted: #A9AFB5;
+      --danger: #FF8F80;
+      --bubble-me: #F3F4F5;
+      --bubble-me-text: #17191B;
+      --bubble-other: #23262A;
+      --bubble-other-text: #ECEEF0;
+      --chat-bg: #0B0C0D;
+      --bord-champ: #6F757C;
+      --principal: #F3F4F5;
+      --sur-principal: #17191B;
+      --sur-danger: #17191B;
+      --focus: #F3F4F5;
+      color-scheme: dark;
+    }
+
+  /* ── nouveauté proposée : « Quand ? » pour une annonce Cherche ── */
+  fieldset.quand { border: none; padding: 0; margin: 0 0 14px; min-width: 0; }
+  .quand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .quand-opt { position: relative; display: block; }
+  .quand-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .quand-opt span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 6px 6px; border-radius: 12px; border: 1.5px solid var(--bord-champ); background: var(--bg); color: var(--text); font-size: var(--fs-sm); font-weight: 500; line-height: 1.2; }
+  .quand-opt input:checked + span { background: var(--amber-light); color: var(--amber-text); border-color: var(--amber-text); font-weight: 700; }
+  .quand-opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .trajet-form fieldset.quand { grid-column: 1 / -1; margin: 2px 0 0; }
+  .trajet-form .quand-opt span { min-height: 40px; font-size: var(--fs-xs); }
+  .trajet-form .tf-date-seule { grid-column: 1 / -1; }
+  .trajet-form .tf-heure-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  [hidden] { display: none !important; }
+  /* ── propre à la maquette ── */
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { height: auto; min-height: 100%; display: block; background: var(--bg); font-family: 'DM Sans', system-ui, sans-serif; }
+  .mq { max-width: 480px; margin: 0 auto; padding: 20px 6px 60px; }
+  .mq > h1 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin-bottom: 8px; }
+  .mq > h2 { font-size: 1.1rem; margin: 26px 0 8px; }
+  .mq > p, .mq > ul li { font-size: var(--fs-sm); line-height: 1.55; color: var(--muted); }
+  .mq > ul { padding-left: 18px; margin-top: 6px; }
+  .nouveau { outline: 2px dashed var(--green); outline-offset: 4px; border-radius: 8px; }
+  .ecran { background: var(--chat-bg); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  .ecran .chat-body { padding: 14px 12px; }
+  .liste { display: flex; flex-direction: column; gap: 10px; }
+  .legende { font-size: var(--fs-min) !important; margin-top: 8px; }
+  .od-mq { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<main class="mq">
+  <h1>Quand partir ? Pour une annonce « Cherche »</h1>
+  <p>Maquette. Qui cherche une place choisit un moment plutôt qu’une heure précise. Essayez les six choix : l’heure n’apparaît que pour « À une heure précise » et « Arriver avant… ». Passez sur « Je propose » : rien ne change pour les conducteurs.</p>
+
+  <h2>1. « Nouvelle annonce »</h2>
+  <div class="mode-toggle">
+    <button class="mode-btn" id="mode-propose" onclick="mode('propose')">Je propose</button>
+    <button class="mode-btn mb" id="mode-cherche" onclick="mode('cherche')">Je cherche</button>
+  </div>
+  <div class="form-card">
+    <div class="od-mq">
+      <div><label class="form-label" for="p-orig">Origine</label><select class="form-input" id="p-orig"><option>Fillols</option><option>Prades</option><option>Perpignan</option></select></div>
+      <div><label class="form-label" for="p-dest">Dest.</label><select class="form-input" id="p-dest"><option>Prades</option><option>Perpignan</option><option>Fillols</option></select></div>
+    </div>
+    <div style="margin-bottom:14px"><label class="form-label" for="p-date">Date</label><input class="form-input" type="date" id="p-date"></div>
+    <fieldset class="quand nouveau" id="p-quand"><legend class="form-label">Quand ?</legend><div class="quand-grid"><label class="quand-opt"><input type="radio" name="p-quand" value="peu" checked onchange="quandChange('p')"><span>Peu importe</span></label><label class="quand-opt"><input type="radio" name="p-quand" value="matin" onchange="quandChange('p')"><span>Le matin</span></label><label class="quand-opt"><input type="radio" name="p-quand" value="aprem" onchange="quandChange('p')"><span>L’après-midi</span></label><label class="quand-opt"><input type="radio" name="p-quand" value="soir" onchange="quandChange('p')"><span>Le soir</span></label><label class="quand-opt"><input type="radio" name="p-quand" value="precise" onchange="quandChange('p')"><span>À une heure précise</span></label><label class="quand-opt"><input type="radio" name="p-quand" value="avant" onchange="quandChange('p')"><span>Arriver avant…</span></label></div></fieldset>
+    <div class="heure-row" id="p-heure-row" style="grid-template-columns:1fr 1fr" hidden>
+      <div><label class="form-label" for="p-h" id="p-h-label">Heure</label><select class="form-input" id="p-h"><option value="">hh</option><option value="05">05h</option><option value="06">06h</option><option value="07">07h</option><option value="08">08h</option><option value="09">09h</option><option value="10">10h</option><option value="11">11h</option><option value="12">12h</option><option value="13">13h</option><option value="14">14h</option><option value="15">15h</option><option value="16">16h</option><option value="17">17h</option><option value="18">18h</option><option value="19">19h</option><option value="20">20h</option><option value="21">21h</option><option value="22">22h</option></select></div>
+      <div><label class="form-label" for="p-m">Min.</label><select class="form-input" id="p-m"><option value="">mm</option><option>00</option><option>15</option><option>30</option><option>45</option></select></div>
+    </div>
+    <button class="btn-main green" onclick="publierMq()">Publier l’annonce</button>
+  </div>
+
+  <h2>2. Un trajet ajouté dans la discussion</h2>
+  <div class="ecran"><div class="chat-input-wrap"><div class="input-wrap-inner">
+    <div class="trajet-form open is-cherche" id="trajet-form">
+      <div class="tf-type-row">
+        <button class="tf-type-btn" id="tf-propose" onclick="tfType('propose')"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px"><path d="M3 11l1.5-4.5A2 2 0 0 1 6.4 5h11.2a2 2 0 0 1 1.9 1.5L21 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="2" y="11" width="20" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="18" r="1.5" fill="currentColor"/><circle cx="17" cy="18" r="1.5" fill="currentColor"/></svg> Je propose</button>
+        <button class="tf-type-btn active-cherche" id="tf-cherche" onclick="tfType('cherche')"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px"><circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Je cherche</button>
+      </div>
+      <div class="tf-fields">
+        <div class="tf-field"><label for="tf-orig">Depuis</label><select id="tf-orig"><option>Fillols</option><option>Prades</option><option>Perpignan</option></select></div>
+        <button class="tf-swap" aria-label="Inverser départ et arrivée"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="tf-field"><label for="tf-dest">Vers</label><select id="tf-dest"><option>Prades</option><option>Perpignan</option><option>Fillols</option></select></div>
+        <div class="tf-datetime" id="tf-datetime-propose" hidden>
+          <div class="tf-field"><label for="tf-date-p">Date</label><input type="date" id="tf-date-p"></div>
+          <div class="tf-field"><label for="tf-h-p">Heure</label><select id="tf-h-p"><option value="">--</option><option value="05">05h</option><option value="06">06h</option><option value="07">07h</option><option value="08">08h</option><option value="09">09h</option><option value="10">10h</option><option value="11">11h</option><option value="12">12h</option><option value="13">13h</option><option value="14">14h</option><option value="15">15h</option><option value="16">16h</option><option value="17">17h</option><option value="18">18h</option><option value="19">19h</option><option value="20">20h</option><option value="21">21h</option><option value="22">22h</option></select></div>
+          <div class="tf-field"><label for="tf-m-p">Min.</label><select id="tf-m-p"><option value="">--</option><option>00</option><option>15</option><option>30</option><option>45</option></select></div>
+        </div>
+        <div class="tf-field tf-date-seule" id="tf-date-cherche"><label for="tf-date-c">Date</label><input type="date" id="tf-date-c"></div>
+        <fieldset class="quand nouveau" id="tf-quand"><legend class="form-label">Quand ?</legend><div class="quand-grid"><label class="quand-opt"><input type="radio" name="tf-quand" value="peu" checked onchange="quandChange('tf')"><span>Peu importe</span></label><label class="quand-opt"><input type="radio" name="tf-quand" value="matin" onchange="quandChange('tf')"><span>Le matin</span></label><label class="quand-opt"><input type="radio" name="tf-quand" value="aprem" onchange="quandChange('tf')"><span>L’après-midi</span></label><label class="quand-opt"><input type="radio" name="tf-quand" value="soir" onchange="quandChange('tf')"><span>Le soir</span></label><label class="quand-opt"><input type="radio" name="tf-quand" value="precise" onchange="quandChange('tf')"><span>À une heure précise</span></label><label class="quand-opt"><input type="radio" name="tf-quand" value="avant" onchange="quandChange('tf')"><span>Arriver avant…</span></label></div></fieldset>
+        <div class="tf-heure-row" id="tf-heure-row" hidden>
+          <div class="tf-field"><label for="tf-h-c" id="tf-h-label">Heure</label><select id="tf-h-c"><option value="">--</option><option value="05">05h</option><option value="06">06h</option><option value="07">07h</option><option value="08">08h</option><option value="09">09h</option><option value="10">10h</option><option value="11">11h</option><option value="12">12h</option><option value="13">13h</option><option value="14">14h</option><option value="15">15h</option><option value="16">16h</option><option value="17">17h</option><option value="18">18h</option><option value="19">19h</option><option value="20">20h</option><option value="21">21h</option><option value="22">22h</option></select></div>
+          <div class="tf-field"><label for="tf-m-c">Min.</label><select id="tf-m-c"><option value="">--</option><option>00</option><option>15</option><option>30</option><option>45</option></select></div>
+        </div>
+      </div>
+      <div class="tf-actions">
+        <button type="button" class="recurrence-toggle proche-toggle" role="switch" aria-checked="false" style="width:auto;margin-bottom:0;gap:8px"><span class="toggle-switch"></span><span class="toggle-label" style="font-size:var(--fs-sm);white-space:nowrap">Pour un proche</span></button>
+        <button class="tf-clear" style="margin-left:auto;white-space:nowrap">Retirer le trajet</button>
+      </div>
+    </div>
+  </div></div></div>
+
+  <h2>3. Sur les cartes et dans les bulles</h2>
+  <div class="liste" id="cartes"></div>
+  <div class="ecran" style="margin-top:12px"><div class="chat-body">
+    <div class="msg-row other"><div class="msg-author">Lucas</div><div class="bl"><div class="bubble"><span>Quelqu’un descend mardi matin ?</span>
+      <div class="bubble-annonce cherche"><div class="ba-header"><span class="ba-pill cherche"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px"><circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Cherche</span><span class="ba-route">Fillols → Prades</span></div><div class="ba-details">mar. 10 nov. · le matin</div><div class="ba-tap-hint">Voir l’annonce</div></div></div></div><div class="msg-time">18:40</div></div>
+  </div></div>
+
+  <h2>Les règles proposées</h2>
+  <ul>
+    <li>Seulement pour « Cherche ». « Peu importe » est présélectionné : on précise si besoin.</li>
+    <li>Plages : le matin de 5 h à 12 h, l’après-midi de 12 h à 18 h, le soir de 18 h à 22 h.</li>
+    <li>L’annonce passe en grisé à la fin de sa plage (12 h pour « le matin »), à l’heure limite pour « arriver avant », à minuit pour « peu importe » ; elle disparaît une heure après, comme les autres.</li>
+    <li>Dans la discussion, « demain matin » dans un message « Cherche » choisit « Le matin » au lieu de deviner 8 h.</li>
+  </ul>
+  <p class="legende">Textes nouveaux, à ajouter au document de relecture : « Quand ? », « Peu importe », « Le matin », « L’après-midi », « Le soir », « À une heure précise », « Arriver avant… », et sur les cartes « le matin », « arriver avant 10h00 », « toute la journée ».</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  const $ = id => document.getElementById(id);
+  let tmr; function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(tmr); tmr = setTimeout(() => e.classList.remove('show'), 3200); }
+  const choix = p => document.querySelector(`input[name="${p}-quand"]:checked`).value;
+  function quandChange(p) {
+    const v = choix(p), avecHeure = v === 'precise' || v === 'avant';
+    const row = p === 'p' ? $('p-heure-row') : $('tf-heure-row');
+    row.hidden = !avecHeure;
+    $(p === 'p' ? 'p-h-label' : 'tf-h-label').textContent = v === 'avant' ? 'Arriver avant' : 'Heure';
+  }
+  function mode(m) {
+    $('mode-propose').className = 'mode-btn' + (m === 'propose' ? ' mg' : ''); $('mode-cherche').className = 'mode-btn' + (m === 'cherche' ? ' mb' : '');
+    $('p-quand').hidden = m !== 'cherche';
+    $('p-heure-row').hidden = m === 'cherche' ? !['precise','avant'].includes(choix('p')) : false;
+    if (m === 'propose') $('p-h-label').textContent = 'Heure'; else quandChange('p');
+  }
+  function tfType(t) {
+    const f = $('trajet-form'); f.classList.toggle('is-propose', t === 'propose'); f.classList.toggle('is-cherche', t === 'cherche');
+    $('tf-propose').className = 'tf-type-btn' + (t === 'propose' ? ' active-propose' : ''); $('tf-cherche').className = 'tf-type-btn' + (t === 'cherche' ? ' active-cherche' : '');
+    $('tf-datetime-propose').hidden = t !== 'propose'; $('tf-date-cherche').hidden = t !== 'cherche'; $('tf-quand').hidden = t !== 'cherche';
+    $('tf-heure-row').hidden = t !== 'cherche' || !['precise','avant'].includes(choix('tf'));
+  }
+  const LIB = { peu: 'toute la journée', matin: 'le matin', aprem: 'l’après-midi', soir: 'le soir' };
+  function publierMq() {
+    const v = choix('p'), h = $('p-h').value, m = $('p-m').value || '00';
+    if (['precise','avant'].includes(v) && !h) { toast('Choisissez l’heure.'); return; }
+    const quand = v === 'precise' ? h + 'h' + m : v === 'avant' ? 'arriver avant ' + h + 'h' + m : LIB[v];
+    toast('La carte affichera : « Mardi 10 novembre · ' + quand + ' »');
+  }
+  const EX = [
+    ['propose', 'Marie', 'Demain · 08h30'],
+    ['cherche', 'Lucas', 'Mardi 10 novembre · le matin'],
+    ['cherche', 'Claire', 'Mardi 10 novembre · arriver avant 10h00'],
+    ['cherche', 'Paul', 'Mercredi 11 novembre · l’après-midi'],
+    ['cherche', 'Jeanne', 'Jeudi 12 novembre · toute la journée'],
+  ];
+  $('cartes').innerHTML = EX.map(([t, qui, quand]) => `<div class="card ${t}"><div class="card-top"><div><div class="card-route">Fillols → Prades</div><div class="card-datetime">${quand}</div></div><span class="pill ${t === 'propose' ? 'pg' : 'pb'}">${t === 'propose' ? 'Propose' : 'Cherche'}</span></div><div class="card-bas"><div><div class="card-author">${qui}</div></div></div></div>`).join('');
+  const d1 = new Date(Date.now() + 864e5).toISOString().slice(0, 10); ['p-date','tf-date-c','tf-date-p'].forEach(id => $(id).value = d1);
+  mode('cherche'); tfType('cherche');
+</script>
+</body>
+</html>
