@@ -4,7 +4,7 @@ Cette note est destinée à la personne qui reprendra le prototype. Elle décrit
 
 ## 1. L'existant en bref
 
-- **Front** : un seul fichier, `site/index.html`, d'environ 1 800 lignes, en HTML, CSS et JS vanilla, sans étape de build. Il charge `@supabase/supabase-js@2.117.3` depuis jsDelivr.
+- **Front** : un seul fichier, `site/index.html`, de près de 3 000 lignes, en HTML, CSS et JS vanilla, sans étape de build. Il charge `@supabase/supabase-js@2.117.3` depuis jsDelivr.
 - **Back** : Supabase, avec trois tables (`membres`, `annonces`, `messages`). La sécurité repose sur les règles RLS et sur des fonctions `security definer` (voir `supabase/01-installation.sql`, commenté).
 - **Authentification** : Supabase Auth en email + mot de passe, déguisé en **téléphone + PIN à 6 chiffres**.
   - L'identifiant technique est `<chiffres du numéro>@EMAIL_DOMAIN`. Il n'est jamais affiché et aucun email n'est envoyé.
@@ -58,7 +58,7 @@ Tous ces bugs ont été vérifiés dans le code livré. Ils sont classés par pr
 
 ## 3. À trancher
 
-Ces points ne sont pas des bugs. Ce sont des choix qui n'ont pas encore été faits.
+Ces points ne sont pas des bugs. Ce sont des choix qui n'ont pas encore été faits. Chacun a son ticket dans le dépôt GitHub `auborddulit/fillols-covoit`.
 
 - ✅ **Suppression de son propre compte et mention RGPD : faites en v15** (décision du 7 novembre 2026). Page « Vos données » en deux niveaux (une phrase à l'inscription, le détail sur une page), passages à compléter dans la constante `RGPD`. Suppression par soi-même avec le code PIN ; elle efface le compte, ses annonces, ses messages et ses réglages. Reste ouvert : **la durée de conservation des messages**, à décider avec les habitants (aujourd'hui : tant que le compte existe).
 - **Quand partir, pour une annonce « Cherche ».** Maquette en essai auprès des habitants (7 novembre 2026) : `maquettes/maquette-quand-partir-cherche.html`. Un choix « Quand ? » remplace l'heure précise : Peu importe (présélectionné), Le matin (5 h–12 h), L'après-midi (12 h–18 h), Le soir (18 h–22 h), À une heure précise, Arriver avant…, dans les deux formulaires. Sur les cartes : « le matin », « arriver avant 10h00 », « toute la journée ». À intégrer après les retours ; il faudra alors une colonne en base et revoir le grisé et la purge.
@@ -70,6 +70,12 @@ Ces points ne sont pas des bugs. Ce sont des choix qui n'ont pas encore été fa
 - **Sécurité du PIN.** Un code à 6 chiffres n'est protégé que par la limitation des tentatives de Supabase, et l'inscription n'a pas de vérification SMS : c'est la validation par l'admin qui fait office de garde-fou. C'est acceptable pour un village. Un passage au code par SMS (payant, environ 0,07 € l'envoi) reste possible.
 - **`EMAIL_DOMAIN`.** Il n'a pas été vérifié que Supabase accepte `fillols-covoit.fr`. Le plus sûr est d'utiliser un domaine appartenant au projet.
 - **Hébergement de Supabase.** Le projet gratuit est mis en pause après une période d'inactivité. Il faudra décider d'un plan payant si l'app devient indispensable au village.
+- **Hébergement hors GAFAM** (piste notée le 2 décembre 2026, rien de décidé). L'app quitte WhatsApp (Meta), mais une base Supabase hébergée tourne sur les serveurs d'Amazon (AWS), dans la région choisie à la création du projet. On ne peut donc pas encore écrire « on sort des GAFAM » : le message de recrutement des testeurs dit seulement « on ne dépend plus de WhatsApp ».
+  - **Piste : Clever Cloud**, entreprise française (siège à Nantes), soumise au droit européen, qui propose un PostgreSQL géré hébergé en France.
+  - **Travail à prévoir** : Clever Cloud ne propose pas Supabase clé en main. Il faudrait héberger soi-même la suite Supabase (connexion, API) dans des conteneurs, ou réécrire cette partie de l'app. Les règles RLS se reprennent telles quelles ; toutes les séries de tests seront à repasser.
+  - **Coût** : non chiffré. La formule gratuite de base de données est très petite, et faire tourner des conteneurs sera probablement payant, ce qui va contre la priorité « n'engager aucun frais ».
+  - **Zone** : Clever Cloud s'appuie aussi sur des partenaires, dont Oracle Cloud (américain). Choisir explicitement une zone hébergée en France.
+  - **À comparer** avec un autre hébergeur français, par exemple OVHcloud, et à décider en même temps que la question de qui porte l'app (le porteur du projet, une association ou la communauté de communes).
 - **Organisation du code.** Le fichier unique est pratique pour un prototype, mais montre ses limites. Les notifications et la web app imposeront de toute façon des fichiers séparés (service worker, manifeste, fonctions serveur). C'est le bon moment pour passer à un vrai projet, avec des modules ES ou un outil comme Vite.
 
 ## 4. Notifications
@@ -80,7 +86,7 @@ Ce sont des réglages globaux par membre, déjà maquettés et présents dans le
 - un interrupteur « Nouveaux messages », en notification push ;
 - un interrupteur « Nouvelles annonces », filtré par type (propose / cherche) et par destinations, avec trois canaux au choix : **push**, **badge** et **email**.
 
-Dans l'onglet Annonces, celles qui correspondent aux critères sont entourées d'un anneau vert avec la mention « correspond à mes critères ». Les autres ne sont pas grisées.
+Dans l'onglet Annonces, celles qui correspondent aux critères sont entourées d'un anneau aux couleurs de l'annonce (vert pour Propose, orangé pour Cherche), avec la mention « correspond à mes critères ». Les autres ne sont pas grisées.
 
 **Architecture proposée**
 
@@ -132,4 +138,4 @@ Toute modification de la base ou des écrans de connexion devrait repasser ces t
 - le fonctionnement contre le **vrai** projet Supabase, notamment l'acceptation de `EMAIL_DOMAIN` ;
 - l'affichage sur de vrais téléphones. Depuis la v14, le mode simplifié et les messages d'erreur ont été vérifiés dans un vrai navigateur (Chromium), en clair et en sombre, à 390 et 320 px, ce qui a révélé le défaut n° 14 ;
 - **l'usage réel avec un lecteur d'écran**, VoiceOver sur iPhone et TalkBack sur Android. Les tests automatiques ne remplacent pas ce test manuel : il faudrait le faire, idéalement avec une personne qui utilise un lecteur d'écran au quotidien ;
-- l'agrandissement à 200 % et l'affichage sur un écran de 320 px de large. Ils sont prévus par la mise en page, mais n'ont pas été vérifiés visuellement.
+- l'agrandissement à 200 %. Il est prévu par la mise en page, mais n'a pas été vérifié visuellement. L'affichage sur un écran de 320 px de large a été vérifié dans un vrai navigateur depuis la v14, pas sur un vrai téléphone.

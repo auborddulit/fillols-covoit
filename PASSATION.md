@@ -48,6 +48,13 @@ Application de covoiturage pour le village de Fillols (Pyrénées-Orientales). E
 - **Où en est la relecture** : une partie du premier tableau est validée. Un choix « enlever de fillols » a été ajouté à la colonne Avis par le porteur du projet ; son sens reste à confirmer (peut-être retirer « de Fillols » du sous-titre de l'accueil).
 - **Suite** : intégrer dans l'app les textes validés une fois la relecture terminée.
 
+## Réflexion sur le portage et le test (décembre 2026)
+
+Deux documents Claude partagés, qui ne sont pas publics :
+
+- **« Picholines et le covoiturage rural public : rapport et benchmark »** : Picholines (Cœur d'Hérault) et sept initiatives publiques comparées.
+- **« Fillols'Covoit : pourquoi ça peut marcher, et à quelles conditions »** : les différences, les points faibles dits franchement, 14 propositions en quatre étapes (préparer, tester, consolider, ouvrir). Destiné à la communauté de communes Conflent Canigó et au porteur du projet.
+
 ## Prochaines étapes, dans l'ordre convenu
 
 1. **Textes en langage clair** : finir la relecture collective, puis intégrer.
@@ -56,6 +63,10 @@ Application de covoiturage pour le village de Fillols (Pyrénées-Orientales). E
    - des **relais du village** désignés par l'admin ;
    - deux **documents à imprimer** : l'affiche du relais et la feuille des trajets de la semaine.
    - La conversation « Dossier » en a fait une démonstration à part, sur la v8 : un relais fixé dans le code et une feuille A4 des trajets. À reprendre sur la v13, mais **sans sa « procuration »**, qui enregistrait le nom et le numéro de la personne aidée.
+   - **À approfondir plus tard** (noté le 10 décembre 2026, rien de décidé) :
+     - **personnes concernées** : personnes âgées sans smartphone, personnes sans internet, personnes malvoyantes. Leur nombre et leurs besoins réels sont à demander aux habitants ;
+     - **pistes jugées réalistes par le porteur** : un voisin qui publie pour la personne (« publier pour un proche »), et un **point d'arrêt au village**, sur le modèle de l'autostop organisé ;
+     - **leçons du benchmark** : le transport solidaire et Éhop passent par un appel téléphonique, et il faut une personne identifiée pour répondre ; chez Éhop, trouver des conducteurs a été plus facile que faire venir les demandes.
 3. ✅ **Mode simplifié** : fait en v14, sur la maquette validée et vérifiée selon le WCAG 2.2 (`maquettes/maquette-mode-simplifie.html`). « Je cherche » y demande une heure ; le choix « Quand ? » s'y ajoutera après les retours des habitants.
 4. **Ensuite** : web app installable, puis notifications (push, pastille, email), dont l'architecture est proposée dans `A-CORRIGER-ET-TRANCHER.md`, section 4.
 5. **Bugs connus** : tous ceux de `A-CORRIGER-ET-TRANCHER.md`, section 2, sont corrigés, dont le n° 13 (erreurs qui disparaissaient) et le n° 14 (barres vides toujours affichées dans la discussion), en v14 ; sauf le n° 7 (pastilles), reporté au chantier des notifications avec ses décisions déjà prises.
